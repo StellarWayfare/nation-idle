@@ -55,6 +55,15 @@ p{margin:0}
 .cfg{position:absolute;right:4px;top:62px;z-index:30;width:250px;padding:14px;border:1px solid var(--gold2);border-radius:12px;background:#12163a;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 .cfg h3{font-size:15px;color:var(--muted);margin:10px 0 6px}
 .cfg h3:first-child{margin-top:0}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.names label{display:block;font-size:13px;color:var(--muted)}
+.names input{display:block;width:100%;margin-top:4px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--ink);color:inherit;font-size:16px}
+.talk{position:absolute;z-index:4;display:flex;align-items:flex-start;gap:6px;max-width:72%;pointer-events:none;animation:talkIn .25s ease-out,talkOut .5s ease-in 4.2s forwards}
+.talk .av{flex:0 0 34px;height:34px;border-radius:50%;background:var(--ink2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:20px}
+.talk .bb2{padding:6px 10px;border-radius:12px 12px 12px 2px;background:rgba(250,246,232,.96);color:#2b2740;font-size:14px;line-height:1.45;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.talk .bb2 small{display:block;font-size:11px;color:#7a7390;margin-bottom:1px}
+@keyframes talkIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes talkOut{to{opacity:0}}
 .seg{display:flex;gap:6px}
 .seg button{flex:1;padding:8px 0;border:1px solid var(--line);border-radius:8px;background:transparent;font-size:16px}
 .seg button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold);background:var(--ink2)}
@@ -141,7 +150,18 @@ p{margin:0}
 .opts button.ghost{background:transparent;color:var(--muted);font-size:15px}
 .toast{pointer-events:none;font-size:14px;position:fixed;left:50%;top:78px;transform:translateX(-50%);z-index:50;max-width:calc(100% - 32px);padding:8px 14px;border:1px solid var(--gold2);border-radius:10px;background:rgba(18,22,58,.92);box-shadow:0 6px 24px rgba(0,0,0,.5)}
 
+/* succession splash */
+.splash{pointer-events:none;position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:45;text-align:center;padding:14px 28px 16px;border:1px solid var(--gold2);border-radius:14px;background:rgba(18,22,58,.95);box-shadow:0 8px 32px rgba(0,0,0,.55);animation:spl 4.2s ease both;width:max-content;max-width:calc(100% - 40px)}
+.splash .cr{font-size:34px;line-height:1.1}
+.splash .gn{font-family:var(--display);font-size:30px;font-weight:800;color:var(--gold);line-height:1.2}
+.splash .sb{font-size:14px;color:var(--muted);margin-top:2px}
+@keyframes spl{0%{opacity:0;transform:translate(-50%,-14px) scale(.92)}10%{opacity:1;transform:translate(-50%,0) scale(1)}86%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.splash{animation:none}}
 /* end */
+#end h3{margin:20px 0 8px}
+#end #tl{width:100%;max-width:560px;display:block;border-radius:10px}
+#end #shimg{width:100%;max-width:560px;display:block;border-radius:10px;border:1px solid var(--line);background:#0b0f2a}
+#end .hint{color:var(--muted);font-size:13px;margin:-10px 0 18px;max-width:560px}
 #end{height:100%;overflow:auto;padding:22px 18px 40px}
 #end .kind{color:var(--muted);font-size:15px}
 #end h2{font-size:34px;font-weight:800;color:var(--gold);margin:4px 0 6px}
@@ -166,6 +186,8 @@ p{margin:0}
   <section id="start" hidden>
     <h2>国づくり放置記</h2>
     <p class="lead">あなたは神。島の国をひとつ選び、見守り、ときどき手を貸す。放っておいても国は育つが、放っておくだけの国は長く持たない。</p>
+    <div class="names"><label>神の名前<input id="godName" maxlength="10" placeholder="例：全知全能神" autocomplete="off"></label><label>国の名前<input id="countryName" maxlength="10" placeholder="例：ヤマト" autocomplete="off"></label></div>
+    <div class="seg" id="modes" style="margin:0 0 14px"><button data-m="200" aria-pressed="true">200年（約5分）</button><button data-m="500" aria-pressed="false">500年（約12分）</button></div>
     <div class="picks">
       <button class="pick" data-s="empire">
         <svg viewBox="0 0 64 64"><path d="M8 48L12 20l14 14 6-20 6 20 14-14 4 28z" fill="#e6bd5c"/><rect x="8" y="48" width="48" height="8" rx="2" fill="#b8923d"/><circle cx="32" cy="14" r="3" fill="#ff8aa1"/></svg>
@@ -202,6 +224,7 @@ p{margin:0}
       <canvas id="land" aria-label="島の国を上空から見た絵"></canvas>
       <div class="gold"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e6bd5c"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#b8923d" stroke-width="2"/></svg><b class="num" id="gold">0</b></div>
       <div class="newsb" id="newsb" hidden></div>
+      <div class="talk" id="talk" hidden></div>
       <div class="emerg" id="emerg"></div>
       <div class="fallen" id="fallen" hidden>
         <div class="ft" id="ft"></div>
@@ -232,6 +255,7 @@ p{margin:0}
 <canvas id="fx"></canvas>
 <div class="sheet" id="sheet" hidden></div>
 <div class="toast" id="toast" hidden></div>
+<div class="splash" id="splash" hidden></div>
 
 <script>
 /*ENGINE_START*/const YEAR=6;                 // 現実の秒 / ゲーム内1年
@@ -271,8 +295,11 @@ const tt=S=>S.rank==='empire'?(S.house.sex==='f'?'女帝':'皇帝'):(S.house.sex
 
 function rollQ(){const r=rnd();return r<.2?1:r<.75?0:-1}
 function newHouse(){return {age:26+Math.floor(rnd()*8),sex:'m',q:rollQ(),spouse:false,mar:0,heirs:[],cid:0,gen:1,reign:0,minor:false,vacant:false,hope:false}}
-function newState(start){
-  return {v:3,start,rank:start,hist:[start],gov:START[start].gov,t:0,yc:0,gold:0,
+const EPN=['古代','中世','近代'];
+function newState(start,mode,names){
+  mode=mode===500?500:200;
+  const nm=names||{};
+  return {v:3,mode,names:{god:String(nm.god||'').slice(0,12),country:String(nm.country||'').slice(0,12)},winT:mode===500?WIN_T*2.5:WIN_T,epoch:0,start,rank:start,hist:[start],gov:START[start].gov,t:0,yc:0,gold:0,
     vals:{happy:0,econ:0,infl:0},
     bld:{farm:0,market:0,barracks:0,temple:0,academy:0},
     D:{ineq:2,dist:2,fisc:2,army:2},
@@ -829,6 +856,211 @@ const EV={
     ]},
 
   /* ===== 共通 ===== */
+  epoch:{
+    when:()=>false,
+    title:S=>`${EPN[S.epoch]}の幕開け`,
+    text:S=>S.epoch===1?'長い安定のあと、国のあり方が変わり始めた。人も物も、遠くまで動くようになった。':'機械と工場の時代が訪れた。国は、これまでにない速さで変わっていく。',
+    opts:[
+      {id:'reform',label:'制度を整える',log:S=>`${EPN[S.epoch]}の始まりに、制度を整えた`,
+        fx:S=>hi(S,'ineq')?[['ineq',-8,2],['fisc',6,2]]:hi(S,'fisc')?[['fisc',-10,1],['dist',4,2]]:[['fisc',-4,2],['dist',-5,2]],
+        news:()=>'新しい時代に合わせ、制度が整えられていく。'},
+      {id:'expand',label:'交易と版図を広げる',log:S=>`${EPN[S.epoch]}の始まりに、交易と版図を広げた`,
+        fx:S=>hi(S,'army')?[['army',10,2],['fisc',-6,2]]:[['fisc',-10,2],['army',6,3]],
+        pct:{econ:6},news:()=>'国の外へ、人と物が流れ出していく。'},
+      {id:'keep',label:'伝統を守る',log:S=>`${EPN[S.epoch]}の始まりに、伝統を守った`,
+        fx:S=>S.gov==='monarchy'?[['dist',-6,2],['ineq',10,3]]:[['dist',-3,2],['ineq',8,3]],
+        news:()=>'古いやり方が、そのまま守られた。'},
+      {id:'ignore',log:S=>`${EPN[S.epoch]}の始まりを放置した`,fx:()=>[['ineq',10,1],['dist',10,2]],news:()=>'時代の変わり目に、国は立ち尽くした。'}
+    ]},
+  guild:{
+    cool:200,when:S=>S.epoch>=1,
+    title:()=>'商人ギルドの台頭',
+    text:()=>'豊かになった商人たちが組合をつくり、特権を求めている。',
+    opts:[
+      {id:'grant',label:'特権を与える',log:()=>'商人ギルドに特権を与えた',
+        fx:S=>S.gov==='monarchy'?[['fisc',-12,1],['ineq',14,3]]:[['fisc',-12,1],['ineq',8,3]],
+        pct:{econ:6},news:()=>'ギルドは国庫を潤したが、富は一部に偏り始めた。'},
+      {id:'tax',label:'課税して管理する',log:()=>'商人ギルドに課税して管理した',
+        fx:S=>hi(S,'dist')?[['dist',14,2],['fisc',-6,1]]:[['fisc',-14,1],['dist',4,2]],
+        news:S=>hi(S,'dist')?'商人たちは、管理を搾取と受け取った。':'ギルドへの課税で、国庫は持ち直した。'},
+      {id:'free',label:'自由に任せる',log:()=>'商人の動きを自由に任せた',
+        fx:S=>S.era==='boom'?[['fisc',-6,2],['ineq',4,3]]:[['ineq',12,2],['fisc',4,2]],
+        news:S=>S.era==='boom'?'好景気の波に乗り、商人たちは街を豊かにした。':'不景気の中、強い商人だけが太っていった。'},
+      {id:'ignore',log:()=>'商人ギルドの願いを放置した',fx:()=>[['ineq',10,2],['dist',6,2]],news:()=>'商人たちは、勝手に動き始めた。'}
+    ]},
+  sect:{
+    cool:200,when:S=>S.epoch>=1,
+    title:()=>'新しい教えの広まり',
+    text:()=>'これまでと違う教えが、民の間に広がり始めた。',
+    opts:[
+      {id:'protect',label:'保護する',log:()=>'新しい教えを保護した',
+        fx:S=>S.bld.temple>=3?[['dist',-8,2]]:[['dist',-3,2],['fisc',6,2]],
+        news:S=>S.bld.temple>=3?'既存の神殿と新しい教えは、共に民を支えた。':'保護には費用がかかり、古い教えの信徒は不満を抱いた。'},
+      {id:'ban',label:'禁じる',log:()=>'新しい教えを禁じた',
+        fx:S=>[['dist',16,2],['army',4,2]],
+        news:()=>'禁じられた教えは、地下で息づいた。'},
+      {id:'watch',label:'見守る',log:()=>'新しい教えを見守った',
+        fx:S=>hi(S,'dist')?[['dist',12,2]]:[['dist',2,2]],
+        news:S=>hi(S,'dist')?'不信の中で、教えは民の不満の受け皿になった。':'教えは、静かに生活に溶け込んでいった。'},
+      {id:'ignore',log:()=>'新しい教えを放置した',fx:()=>[['dist',12,2],['ineq',4,2]],news:()=>'教えは、国の手の届かないところで広がった。'}
+    ]},
+  scholar:{
+    cool:220,when:S=>S.epoch>=1,
+    title:()=>'学問所の設立願い',
+    text:()=>'学者たちが、学問を教える場を設けたいと願い出ている。',
+    opts:[
+      {id:'build',label:'広く民に開く',log:()=>'学問所を、広く民に開いた',
+        fx:S=>hi(S,'fisc',40)?[['fisc',10,1],['dist',-3,2]]:[['fisc',4,1],['dist',-6,2]],
+        pct:{infl:6},news:S=>hi(S,'fisc',40)?'学問所は、国庫に重くのしかかった。':'学問所に、身分を問わず人が集まった。'},
+      {id:'noble',label:'貴族の子弟だけに',log:()=>'学問所を貴族の子弟だけに開いた',
+        fx:()=>[['ineq',10,2],['dist',-2,2]],news:()=>'学問は、特別な家の者だけのものになった。'},
+      {id:'skip',label:'見送る',log:()=>'学問所の設立を見送った',
+        fx:()=>[['dist',6,2]],news:()=>'学者たちは、肩を落として去っていった。'},
+      {id:'ignore',log:()=>'学問所の願いを放置した',fx:()=>[['dist',8,2],['ineq',4,2]],news:()=>'願いは、誰にも顧みられなかった。'}
+    ]},
+  border:{
+    cool:180,when:S=>S.epoch>=1,
+    title:()=>'国境の紛争',
+    text:()=>'隣の勢力が国境を越え、村を襲った。',
+    opts:[
+      {id:'war',label:'出兵する',log:()=>'国境紛争に出兵した',
+        fx:S=>hi(S,'army')?[['army',-8,1],['fisc',14,2]]:[['army',-3,1],['fisc',12,2],['dist',4,2]],
+        news:S=>hi(S,'army')?'出兵は、不満を抱えた兵たちの捌け口になった。':'戦は終わったが、戦費は重かった。'},
+      {id:'talk',label:'外交で収める',log:()=>'国境紛争を外交で収めた',
+        fx:S=>hi(S,'dist')?[['dist',8,2]]:[['dist',3,2],['fisc',4,2]],
+        news:S=>hi(S,'dist')?'弱腰だ、という声が、民の間から上がった。':'使者の往来で、国境は静まった。'},
+      {id:'fort',label:'砦を築く',log:()=>'国境に砦を築いた',
+        fx:()=>[['fisc',10,1],['army',-4,2]],news:()=>'砦の完成で、兵たちの士気が上がった。'},
+      {id:'ignore',log:()=>'国境紛争を放置した',fx:()=>[['army',12,2],['dist',10,2]],news:()=>'襲われた村の民は、国を見限りつつある。'}
+    ]},
+  peasant:{
+    cool:180,when:S=>S.epoch>=1,
+    title:()=>'農民の訴え',
+    text:()=>'重い年貢に耐えかねた農民たちが、列をなして訴え出た。',
+    opts:[
+      {id:'cut',label:'年貢を軽くする',log:()=>'農民の年貢を軽くした',
+        fx:()=>[['fisc',12,1],['ineq',-8,2]],news:()=>'民の顔に、安堵が戻った。'},
+      {id:'deaf',label:'聞き流す',log:()=>'農民の訴えを聞き流した',
+        fx:()=>[['ineq',8,2],['dist',8,2]],news:()=>'訴えは受け入れられず、農民は黙って帰っていった。'},
+      {id:'crush',label:'鎮圧する',log:()=>'農民の訴えを鎮圧した',
+        fx:S=>hi(S,'ineq',35)?[['dist',22,2],['ineq',10,2]]:[['dist',10,2],['army',4,2]],
+        news:S=>hi(S,'ineq',35)?'流された血は、より大きな怒りを呼んだ。':'訴えは力で抑えられた。'},
+      {id:'ignore',log:()=>'農民の訴えを放置した',fx:()=>[['ineq',12,2],['dist',10,2]],news:()=>'農民たちは、静かに村を離れていった。'}
+    ]},
+  factory:{
+    cool:200,when:S=>S.epoch>=2,
+    title:()=>'工場の建設ラッシュ',
+    text:()=>'都市の外れに、煙突の立つ工場が次々と建ち始めた。',
+    opts:[
+      {id:'boost',label:'奨励する',log:()=>'工場の建設を奨励した',
+        fx:S=>S.era==='slump'?[['ineq',16,2],['fisc',-4,2]]:[['ineq',12,2],['fisc',-10,2]],
+        pct:{econ:8},news:()=>'工場は国を豊かにしたが、働く者たちの暮らしは厳しい。'},
+      {id:'regulate',label:'規制をかける',log:()=>'工場に規制をかけた',
+        fx:()=>[['ineq',-6,2],['fisc',8,2]],pct:{econ:-3},news:()=>'働く者の暮らしは守られたが、工場主は渋い顔をした。'},
+      {id:'state',label:'国営にする',log:()=>'工場を国営にした',
+        fx:()=>[['fisc',14,1],['ineq',-8,2],['dist',-2,2]],news:()=>'国営の工場は、国庫を圧迫しつつ、民を守った。'},
+      {id:'ignore',log:()=>'工場の増加を放置した',fx:()=>[['ineq',14,2],['dist',6,2]],news:()=>'煙の下で、貧富の差が広がっていった。'}
+    ]},
+  railway:{
+    cool:220,when:S=>S.epoch>=2,
+    title:()=>'鉄道敷設の計画',
+    text:()=>'鉄の道を敷き、都市と港をつなぐ計画が持ち込まれた。',
+    opts:[
+      {id:'state',label:'国費で敷設する',log:()=>'鉄道を国費で敷設した',
+        fx:S=>hi(S,'fisc',35)?[['fisc',24,1],['dist',-4,3]]:[['fisc',16,1],['dist',-4,3],['ineq',-4,3]],
+        pct:{econ:6},news:S=>hi(S,'fisc',35)?'鉄道は国庫に大きな穴を開けた。':'鉄の道は、遠い町をつなげた。'},
+      {id:'private',label:'民間に任せる',log:()=>'鉄道を民間に任せた',
+        fx:()=>[['ineq',8,2],['fisc',-4,2]],news:()=>'民間の鉄道は、利益のある町ばかりをつないだ。'},
+      {id:'skip',label:'見送る',log:()=>'鉄道の計画を見送った',
+        fx:()=>[['dist',6,2]],news:()=>'計画は、他国に先を越された。'},
+      {id:'ignore',log:()=>'鉄道の計画を放置した',fx:()=>[['dist',8,2],['fisc',6,2]],news:()=>'計画書は、棚で埃をかぶった。'}
+    ]},
+  strike:{
+    cool:150,when:S=>S.epoch>=2,
+    title:()=>'大規模なストライキ',
+    text:()=>'工場の労働者たちが、一斉に仕事を止めた。',
+    opts:[
+      {id:'concede',label:'要求を受け入れる',log:()=>'ストライキの要求を受け入れた',
+        fx:()=>[['fisc',8,1],['ineq',-10,2]],news:()=>'労働者は職場に戻り、街に活気が戻った。'},
+      {id:'force',label:'武力で解散させる',log:()=>'ストライキを武力で解散させた',
+        fx:S=>hi(S,'ineq',35)?[['dist',28,2],['army',8,2]]:[['dist',18,2],['army',8,2]],
+        news:S=>hi(S,'ineq',35)?'弾圧は、労働者の怒りを決定的なものにした。':'ストライキは潰されたが、不信が残った。'},
+      {id:'mediate',label:'仲裁に入る',log:()=>'ストライキの仲裁に入った',
+        fx:S=>S.gov==='democracy'?[['dist',-4,2],['fisc',4,2]]:[['dist',4,2],['fisc',4,2]],
+        news:S=>S.gov==='democracy'?'仲裁は、双方に受け入れられた。':'仲裁案は、どちらにも不満を残した。'},
+      {id:'ignore',log:()=>'ストライキを放置した',fx:()=>[['ineq',12,1],['dist',12,2]],news:()=>'工場の煙突は、止まったままだった。'}
+    ]},
+  press:{
+    cool:200,when:S=>S.epoch>=2,
+    title:()=>'新聞と世論',
+    text:()=>'新聞が広まり、政府を批判する記事が増えている。',
+    opts:[
+      {id:'free',label:'言論の自由を認める',log:()=>'新聞の自由を認めた',
+        fx:S=>S.gov==='democracy'?[['dist',-5,2]]:[['dist',10,2],['ineq',-2,2]],
+        news:S=>S.gov==='democracy'?'批判を受け入れる政府に、民は信頼を寄せた。':'批判の記事は増え、民の不満が目に見える形になった。'},
+      {id:'censor',label:'検閲する',log:()=>'新聞を検閲した',
+        fx:S=>S.gov==='democracy'?[['dist',14,2]]:[['dist',4,2],['ineq',6,2]],
+        news:S=>S.gov==='democracy'?'検閲は、民主制への裏切りと受け取られた。':'検閲で、記事は静まった。'},
+      {id:'gazette',label:'官報で反論する',log:()=>'官報で新聞に反論した',
+        fx:()=>[['fisc',6,1],['dist',-2,2]],news:()=>'官報の反論は、一部の民に届いた。'},
+      {id:'ignore',log:()=>'新聞の批判を放置した',fx:()=>[['dist',10,2]],news:()=>'批判は、広場の噂話になった。'}
+    ]},
+  depression:{
+    cool:300,when:S=>S.epoch>=2,
+    title:()=>'恐慌',
+    text:()=>'市場が崩れ、銀行が次々に倒れた。街には失業者があふれている。',
+    opts:[
+      {id:'works',label:'公共事業で雇う',log:()=>'恐慌に公共事業で向き合った',
+        fx:()=>[['fisc',16,1],['ineq',-8,2]],news:()=>'公共事業で、失業者に仕事が行き渡った。'},
+      {id:'austerity',label:'緊縮で乗り切る',log:()=>'恐慌を緊縮で乗り切ろうとした',
+        fx:()=>[['ineq',14,2],['dist',8,2],['fisc',-10,0]],news:()=>'緊縮は国庫を守ったが、民の暮らしを削った。'},
+      {id:'bailout',label:'銀行を救済する',log:()=>'恐慌で銀行を救済した',
+        fx:()=>[['fisc',10,1],['ineq',12,2]],news:()=>'救済された銀行の裏で、民は取り残された。'},
+      {id:'ignore',log:()=>'恐慌を放置した',fx:()=>[['ineq',20,1],['dist',14,2]],news:()=>'街角に、失業者の列が伸びていった。'}
+    ]},
+  worldwar:{
+    cool:400,when:S=>S.epoch>=2,weight:()=>1,
+    title:()=>'世界規模の大戦',
+    text:()=>'多くの国を巻き込む大きな戦が始まった。どちらにつくか、迫られている。',
+    opts:[
+      {id:'join',label:'参戦する',log:()=>'大戦に参戦した',
+        fx:S=>S.gov==='monarchy'?[['fisc',20,2],['army',-6,2],['dist',8,3]]:[['fisc',20,2],['army',-10,2],['dist',6,3]],
+        pct:{infl:8},news:()=>'国は、戦の渦に飲み込まれていった。'},
+      {id:'neutral',label:'中立を守る',log:()=>'大戦で中立を守った',
+        fx:()=>[['dist',8,2],['fisc',4,2]],news:()=>'中立は、卑怯だという声と、賢明だという声に割れた。'},
+      {id:'ally',label:'同盟だけ結ぶ',log:()=>'大戦で同盟だけを結んだ',
+        fx:S=>hi(S,'army')?[['army',10,2],['fisc',10,2]]:[['fisc',8,2],['dist',3,2]],
+        news:S=>hi(S,'army')?'同盟だけの参戦に、血気盛んな軍は不満を募らせた。':'同盟の約束が、国を守る盾になった。'},
+      {id:'ignore',log:()=>'大戦への態度を決めなかった',fx:()=>[['army',16,1],['dist',14,2],['fisc',10,2]],news:()=>'態度を決めない国は、どちらからも信頼されなかった。'}
+    ]},
+  suffrage:{
+    cool:300,when:S=>S.epoch>=2,
+    title:()=>'参政権拡大の要求',
+    text:()=>'政治に声を届けたいという民の要求が、日ごとに強まっている。',
+    opts:[
+      {id:'allow',label:'広く認める',log:()=>'参政権を広く認めた',
+        fx:S=>S.gov==='monarchy'?[['dist',-10,2],['ineq',-6,2],['army',4,2]]:[['dist',-6,2],['ineq',-6,2]],
+        news:()=>'政治に、新しい声が加わった。'},
+      {id:'part',label:'一部にだけ認める',log:()=>'参政権を一部にだけ認めた',
+        fx:()=>[['dist',4,2],['ineq',-2,2]],news:()=>'認められなかった者たちは、不満を募らせた。'},
+      {id:'refuse',label:'拒む',log:()=>'参政権の要求を拒んだ',
+        fx:()=>[['dist',16,2],['ineq',4,2]],news:()=>'要求は拒まれ、民は声を上げる場を失った。'},
+      {id:'ignore',log:()=>'参政権の要求を放置した',fx:()=>[['dist',14,2],['ineq',6,2]],news:()=>'要求は、行き場を失った。'}
+    ]},
+  broadcast:{
+    cool:220,when:S=>S.epoch>=2,
+    title:()=>'放送と大衆宣伝',
+    text:()=>'電波に声を乗せ、国中に届ける放送が始まった。',
+    opts:[
+      {id:'state',label:'国営放送にする',log:()=>'放送を国営にした',
+        fx:S=>hi(S,'dist')?[['dist',8,2]]:[['dist',-4,2],['fisc',4,1]],
+        news:S=>hi(S,'dist')?'民は、国営放送を宣伝だと疑った。':'国営放送は、国の声を広く届けた。'},
+      {id:'open',label:'自由な放送を認める',log:()=>'自由な放送を認めた',
+        fx:()=>[['dist',6,2],['ineq',4,2]],news:()=>'放送は、様々な声で賑わった。'},
+      {id:'regulate',label:'許可制にする',log:()=>'放送を許可制にした',
+        fx:()=>[['dist',10,2]],news:()=>'許可制は、検閲だという声を呼んだ。'},
+      {id:'ignore',log:()=>'放送の広まりを放置した',fx:()=>[['dist',10,2],['ineq',4,2]],news:()=>'電波は、誰のものでもなくなった。'}
+    ]},
   plague:{
     cool:100,
     title:()=>'疫病の流行',
@@ -889,7 +1121,7 @@ function enthrone(S,o){
   }
   S.x.regent=null;S.x.regentLabel='';
   S.log.push({t:S.t,marker:'dyn',label:`新しい${tt(S)}が即位した（${h.gen}代）`});
-  S.flash={type:'info',msg:`新しい${tt(S)}が即位した。`};
+  S.flash={type:'succ',gen:h.gen,minor:h.minor,msg:`新しい${tt(S)}が即位した。`};
   if(h.minor){S.queue.push({id:'regency',ctx:{}});S.nextEv=Math.min(S.nextEv,S.t+4)}
 }
 function civilWar(S,base,label){
@@ -901,15 +1133,16 @@ function succeed(S){
   const h=S.house,el=eligible(S);
   if(el.length){
     const c=el[0];
-    S.log.push({t:S.t,marker:'dyn',label:`${tt(S)}が崩御した`});
+    const rg=Math.max(1,Math.round(h.reign));
+    S.log.push({t:S.t,marker:'dyn',label:`${tt(S)}が崩御した（在位${rg}年）`});
     enthrone(S,{age:c.age,sex:c.sex});
-    addNews(S,h.minor?'君主が世を去り、幼い後継者が即位した。':'君主が世を去り、跡継ぎが即位した。');
+    addNews(S,h.minor?`在位${rg}年の君主が世を去り、幼い後継者が即位した。`:`在位${rg}年の君主が世を去り、跡継ぎが即位した。`);
     return;
   }
   h.vacant=true;
   const girls=h.heirs.filter(c=>!c.side&&c.sex==='f'),sides=h.heirs.filter(c=>c.side&&!c.rights);
   const id=(girls.length&&S.laws.succ==='male')?'succ_girl':sides.length?'succ_side':'succ_none';
-  S.log.push({t:S.t,marker:'dyn',label:`${tt(S)}が崩御した（${id==='succ_girl'?'男子なし':id==='succ_side'?'嫡子なし':'世継ぎなし'}）`});
+  S.log.push({t:S.t,marker:'dyn',label:`${tt(S)}が崩御した（在位${Math.max(1,Math.round(h.reign))}年・${id==='succ_girl'?'男子なし':id==='succ_side'?'嫡子なし':'世継ぎなし'}）`});
   addNews(S,'君主が崩御した。後継をめぐり、宮廷が揺れている。');
   S.flash={type:'info',msg:'君主が崩御した。後継者が決まっていない。'};
   S.queue.push({id,ctx:{}});S.nextEv=Math.min(S.nextEv,S.t+4);
@@ -1039,9 +1272,11 @@ function branchOf(S,cause,win){
 const TAG2={'民主主義に乾杯':'民主主義','衆愚政治':'ポピュリズム','独裁ディストピア国家の誕生':'独裁','文民統制の崩壊':'クーデター','民衆蜂起':'格差社会','反乱の烽火':'政治不信','財政破綻':'財政危機','軍の裏切り':'クーデター','継承戦争':'後継者問題','諸侯の独立':'地方分権','帝国の分裂':'多民族国家','植民地の離反':'脱植民地化','王国の栄華':'君主制','帝国の栄華':'覇権国家'};
 function finish(S,name,tag,cause,win,br){
   const {y,m}=timeOf(S.t);
+  (S.trend=S.trend||[]).push([Math.round(S.t),Math.round(S.D.ineq),Math.round(S.D.dist),Math.round(S.D.fisc),Math.round(S.D.army)]);
   const branch=br||branchOf(S,cause,win);
   const hh=lineage(S),pre=(hh.length>1&&!(win&&S.gov==='monarchy'))?hh.map(h=>HN[h]).join('→')+'と移り変わり、':'';
-  const tweet=`${y}年${m}か月プレイして${pre}${name}でした。\n${branch}のが分岐点でした。\n#${tag}${TAG2[tag]?' #'+TAG2[tag]:''}\n\n【SW2.5 星屑の旅路】国づくり放置ゲームhttps://arcanachronicle.wixsite.com/managarmr`;
+  const nmL=(S.names&&(S.names.country||S.names.god))?`${S.names.country?'国：'+S.names.country:''}${S.names.country&&S.names.god?' ／ ':''}${S.names.god?'神：'+S.names.god:''}\n`:'';
+  const tweet=`${nmL}${S.mode===500?'【500年モード】':''}${y}年${m}か月プレイして${pre}${name}でした。\n${branch}のが分岐点でした。\n#${tag}${TAG2[tag]?' #'+TAG2[tag]:''}\n\n【SW2.5 星屑の旅路】https://arcanachronicle.wixsite.com/managarmr`;
   S.ended={name:pre+name,tag,cause,win,branch,y,m,tweet};
   S.ev=null;S.review=null;
 }
@@ -1074,6 +1309,7 @@ function collapse(S,k){
   return finish(S,'独裁国家のまま崩壊','独裁ディストピア国家の誕生',k,false);
 }
 function yearly(S){
+  (S.trend=S.trend||[]).push([Math.round(S.t),Math.round(S.D.ineq),Math.round(S.D.dist),Math.round(S.D.fisc),Math.round(S.D.army)]);
   // 借金: 利払いで毎年財政が削られる。財政に余裕があるときだけ、少しずつ返せる
   if((S.x.debt||0)>0){
     const d=S.x.debt;
@@ -1097,6 +1333,13 @@ function yearly(S){
 }
 
 /* ---- tick ---- */
+const EPOCH_RELIEF=(typeof ER!=='undefined'?ER:.5);
+function epochStart(S){
+  if(!isFallen(S))for(const k of K)S.D[k]=Math.round(S.D[k]*EPOCH_RELIEF*10)/10;
+  S.queue.push({id:'epoch',ctx:{}});S.nextEv=Math.min(S.nextEv,S.t+6);
+  S.flash={type:'info',msg:`時代が移った。${EPN[S.epoch]}の始まり。`};
+  S.log.push({t:S.t,marker:'dyn',label:`${EPN[S.epoch]}の時代が始まった`});
+}
 function step(S,dt){
   if(S.ended)return;
   S.heat=Math.max(0,(S.heat||0)-(typeof HD!=='undefined'?HD:8)*dt);
@@ -1112,7 +1355,7 @@ function step(S,dt){
   for(const p of P)S.vals[p]+=rate(S,p)*g;
   S.gold+=goldRate(S)*g;
   const dr=drift(S);
-  for(const k of K)S.D[k]=clamp(S.D[k]+dr[k]*g,0,100);
+  for(const k of K)S.D[k]=clamp(S.D[k]+dr[k]*g*(S.mode===500?(typeof M5!=='undefined'?M5:.5):1),0,100);
   if(S.gov==='monarchy'){
     S.x.lords=clamp(S.x.lords+.004*S.x.fief*g,0,100);
     S.x.prov=clamp(S.x.prov+((S.rank==='empire'?.025+.003*S.x.lands:0)+.01*S.x.colony)*g,0,100);
@@ -1138,10 +1381,11 @@ function step(S,dt){
     }
     S.pending=keep;
   }
+  if(S.mode===500){const ep=S.t>=S.winT*.68?2:S.t>=S.winT*.34?1:0;if(ep>S.epoch){S.epoch=ep;epochStart(S)}}
   if(S.t>=S.nextEv)openEvent(S);
   const y=Math.floor(S.t/YEAR);
   if(y>S.yc){S.yc=y;yearly(S)}
-  if(!S.ended&&S.t>=WIN_T)win(S);
+  if(!S.ended&&S.t>=(S.winT||WIN_T))win(S);
 }
 function advance(S,total){
   const n=Math.max(1,Math.ceil(total/.25)),dt=total/n;
@@ -1290,6 +1534,82 @@ function toast(msg){const t=$('#toast');t.textContent=msg;{const sh=$('#sheet');
 
 /* ================= 画面切り替え ================= */
 function showStart(){$('#start').hidden=false;$('#game').hidden=true;$('#end').hidden=true;$('#sheet').hidden=true;document.body.classList.add('scroll')}
+const TALK=(()=>{
+  const L=[];const add=(who,em,when,texts)=>L.push({who,em,when,texts});
+  const calm=S=>K.every(k=>S.D[k]<25),H=(S,k,v)=>S.D[k]>=(v||40),mon=S=>S.gov==='monarchy',dem=S=>S.gov==='democracy',fal=S=>isFallen(S);
+  add('王','👑',S=>mon(S)&&calm(S),['うむ、今日も国は穏やかだ。','{god}の加護であろう。','民の笑い声が、城まで届く。']);
+  add('王','👑',S=>mon(S)&&H(S,'ineq'),['民の暮らしが苦しいと聞く……。','民に施しを……と思うが、金庫がな。']);
+  add('王','👑',S=>mon(S)&&H(S,'dist'),['余を疑う声が聞こえるのは、気のせいか。']);
+  add('王','👑',S=>mon(S)&&H(S,'army'),['兵どもの顔が険しいな。']);
+  add('貴族','🎩',S=>mon(S)&&calm(S),['今宵も良い月ですな。','{country}は、安泰でございます。']);
+  add('貴族','🎩',S=>H(S,'ineq')&&!dem(S),['税が重いなどと……民は贅沢ですな。','庶民は、我々の庭を荒らさぬように。']);
+  add('貴族','🎩',S=>mon(S)&&S.x.lords>=40,['我が領地は、我が家のものですぞ。','王家の命令？ はて、聞こえませんな。']);
+  add('大臣','📜',S=>!fal(S)&&calm(S),['国は順調でございます。','本日の報告は、特にございません。']);
+  add('大臣','📜',S=>!fal(S)&&H(S,'fisc'),['金庫が、空でございます……！','予算が足りませぬ。']);
+  add('大臣','📜',S=>!fal(S)&&(S.x.debt||0)>=1.5,['借金の利払いが、かさんでおります……。']);
+  add('大臣','📜',S=>!fal(S)&&H(S,'dist'),['民の信頼が、薄れております。']);
+  add('軍人','🪖',S=>!fal(S)&&calm(S),['我が軍は、いつでも出られます。','今日も異常なし！']);
+  add('軍人','🪖',S=>H(S,'army'),['給金が遅れている……！','兵舎の空気が悪い。','我らを軽く見ておらぬか？']);
+  add('庶民','🧑‍🌾',S=>calm(S),['{country}は良い国だなあ。','今年は豊作だ！','{god}、ありがとう！']);
+  add('庶民','🧑‍🌾',S=>H(S,'ineq'),['パンが高くて買えねえ。','働いても働いても、暮らしが楽にならん。']);
+  add('庶民','🧑‍🌾',S=>H(S,'dist'),['どうせ偉い人は、何もしてくれないさ。','政府の言うことなんて、信じられるか。']);
+  add('庶民','🧑‍🌾',S=>S.era==='boom'&&!fal(S),['景気がいいなあ！','最近、懐が温かい。']);
+  add('庶民','🧑‍🌾',S=>S.era==='slump'&&!fal(S),['最近、仕事がないよ……。','物の値が上がってばかりだ。']);
+  add('子ども','🧒',S=>mon(S)&&calm(S),['おおきくなったら、王さまになる！','お城、おっきいね！']);
+  add('子ども','🧒',S=>S.bld.academy>=3,['学校、たのしい！','ぼく、学者になりたい！']);
+  add('商人','🧺',S=>S.bld.market>=4&&!fal(S),['いらっしゃい！ 今日は安いよ！','{country}の市場は、世界一だ！']);
+  add('学者','🎓',S=>S.bld.academy>=5,['また一つ、法則を見つけたぞ。','真理は、金貨では買えぬのだ。']);
+  add('神官','🙏',S=>S.bld.temple>=3&&!fal(S),['祈りが、国を守っております。','{god}に、感謝を。']);
+  add('議員','🏛️',S=>dem(S)&&calm(S),['議会は、今日も活発です。','国民の声を、政治に！']);
+  add('議員','🏛️',S=>dem(S)&&H(S,'ineq'),['格差の是正が急務です！']);
+  add('議員','🏛️',S=>dem(S)&&H(S,'dist'),['国民の声を、聞くべきです！','政治への信頼を取り戻さなければ。']);
+  add('煽動者','📢',S=>S.gov==='populism',['やつらが悪いんだ！','敵は、あっちにいるぞ！']);
+  add('独裁者','🎖️',S=>S.gov==='fascism',['異論は許さん。','秩序こそ、すべてだ。']);
+  add('庶民','🧑‍🌾',S=>fal(S),['……何も言わないほうが、いい。','昔は、こうではなかった。']);
+  add('庶民','🧑‍🌾',S=>!fal(S),['{god}って、本当にいるのかな？ ……いや、いるな。','{god}の気まぐれには、いつも驚かされるよ。','{country}に生まれて、よかった。']);
+  add('子ども','🧒',S=>!fal(S),['{god}に、おやつをお供えしよう！','{country}って、ちっちゃいけど、すごいんだよ。']);
+  add('貴族','🎩',S=>!fal(S),['{god}も、たまには我が家にお立ち寄りいただきたいものだ。']);
+  add('大臣','📜',S=>!fal(S),['{god}の御心は、我ら凡人には計り知れませぬ。','{country}の未来は、{god}のお心ひとつ……。']);
+  add('神官','🙏',S=>!fal(S),['{god}は、今日も{country}を見ておられます。']);
+  add('軍人','🪖',S=>!fal(S),['{country}を守るのが、我らの務めだ！']);
+  add('庶民','🧑‍🌾',S=>fal(S),['{god}は、まだ見ていてくださるのだろうか。','{country}は、どこへ行くんだろうなあ。']);
+  add('庶民','🧑‍🌾',S=>S.epoch===2,['汽車が通ったぞ！','工場の煙で、空が暗いなあ。']);
+  add('庶民','🧑‍🌾',S=>S.epoch===1,['新しい教えが、広まっているらしい。','隣の国との境が、物騒だ。']);
+  return L;
+})();
+const EVT={
+  start:[['神官','🙏','{god}が、{country}を見守っておられる……！'],['庶民','🧑‍🌾','おお、{country}に、新しい朝が来たぞ！']],
+  golden:[['庶民','🧑‍🌾','黄金の時代だ！ {god}、ありがとう！'],['商人','🧺','何を売っても売れる！ {country}万歳！']],
+  zeal:[['庶民','🧑‍🌾','{god}のために、もうひと働きだ！'],['軍人','🪖','{god}の御ために！ 我ら一丸だ！']],
+  crown:[['王','👑','今日から、{country}は帝国である！'],['貴族','🎩','帝国……なんと誇らしい響きでしょう！']],
+  abdicate:[['王','👑','余は、民に国を返す。{country}よ、永遠なれ。'],['庶民','🧑‍🌾','王さまが……！ ありがとう、ありがとう……。']],
+  rebuilt:[['庶民','🧑‍🌾','また、{country}が立ち上がった……！'],['議員','🏛️','今度こそ、{god}に恥じない国を。']],
+  newruler:[['庶民','🧑‍🌾','新しい王さまか。{country}は、どうなるのかな。'],['大臣','📜','新しい御代でございます。{god}のご加護を。']],
+  fall:[['庶民','🧑‍🌾','{country}が……変わってしまう……。'],['庶民','🧑‍🌾','{god}、見ていてくださるか……。']]
+};
+let talkAt=Date.now()+6000,talkLast='';
+function say(who,em,tx){
+  const el=$('#talk');if(!el)return;
+  const god=(S.names&&S.names.god)?S.names.god+'さま':'神さま',cn=(S.names&&S.names.country)?S.names.country:'この国';
+  tx=tx.replace(/\{god\}/g,god).replace(/\{country\}/g,cn);
+  el.replaceChildren();const av=document.createElement('div');av.className='av';av.textContent=em;
+  const bb=document.createElement('div');bb.className='bb2';const sm=document.createElement('small');sm.textContent=who;bb.append(sm,document.createTextNode(tx));
+  el.append(av,bb);
+  const w=$('#stage').clientWidth;el.style.left=Math.round(10+Math.random()*Math.max(0,w*.22))+'px';el.style.top=(62+Math.round(Math.random()*40))+'px';
+  el.hidden=false;el.style.animation='none';void el.offsetWidth;el.style.animation='';
+  clearTimeout(say.h);say.h=setTimeout(()=>{el.hidden=true},4800);
+  talkAt=Date.now()+9000+Math.random()*5000;
+}
+function talkNow(k){const a=EVT[k];if(!a)return;const e=a[Math.floor(Math.random()*a.length)];say(e[0],e[1],e[2])}
+function talkTick(){
+  const el=$('#talk');if(!el||Date.now()<talkAt)return;
+  if(S.ended||S.ev||S.review||$('#game').hidden){talkAt=Date.now()+3000;return}
+  talkAt=Date.now()+9000+Math.random()*7000;
+  const c=TALK.filter(x=>{try{return x.when(S)}catch(e){return false}});if(!c.length)return;
+  const e=c[Math.floor(Math.random()*c.length)];const tx=e.texts[Math.floor(Math.random()*e.texts.length)];
+  if(tx===talkLast)return;talkLast=tx;
+  say(e.who,e.em,tx);
+}
 function enterGame(){
   document.body.classList.remove('scroll');
   $('#start').hidden=true;$('#end').hidden=true;$('#game').hidden=false;
@@ -1297,6 +1617,7 @@ function enterGame(){
   $('#pips').innerHTML=ZEAL.map(()=>'<i></i>').join('');
   prevOwn={};for(const b of BLD)prevOwn[b.id]=S.bld[b.id];
   resize();
+  if(!S.ended&&S.t<5)setTimeout(()=>talkNow('start'),1500);
   if(S.ended)showEnd();
 }
 function buildShop(){
@@ -1317,7 +1638,7 @@ function buildShop(){
 function hud(){
   const {y,m}=timeOf(S.t);
   $('#clock').textContent=`${y}年${m}か月`;
-  {const hh=S.hist||[S.start],cur=hh[hh.length-1];$('#badge').textContent=`${HN[cur]||START[S.rank||S.start].name}・${GOVJA[S.gov]}`}
+  {const hh=S.hist||[S.start],cur=hh[hh.length-1];$('#badge').textContent=`${(S.names&&S.names.country)?S.names.country+'（'+(HN[cur]||START[S.rank||S.start].name)+'）':(HN[cur]||START[S.rank||S.start].name)}・${GOVJA[S.gov]}${S.gov==='monarchy'&&S.house&&S.house.gen>1?'・'+S.house.gen+'代目':''}${S.mode===500?'・'+EPN[S.epoch||0]:''}`}
   $('#gold').textContent=fmt(S.gold);
   $('#gstar').hidden=!isGolden(S);
   $('#stage').classList.toggle('golden',isGolden(S));
@@ -1339,9 +1660,12 @@ function hud(){
   const ln=S.news.length?S.news[S.news.length-1]:null,nk=ln?ln.t+ln.text:'';
   if(nk!==lastNewsKey){lastNewsKey=nk;if(ln&&!isFallen(S)){$('#newsb').textContent=ln.text;newsUntil=Date.now()+7000}}
   $('#newsb').hidden=Date.now()>newsUntil||isFallen(S);
-  fallenPanel();sheet();emUi();
+  fallenPanel();sheet();emUi();talkTick();
+  if((S.ev||S.review)&&!$('#splash').hidden)$('#splash').hidden=true;
   if(S.flash){
     const f=S.flash;S.flash=null;
+    if(['golden','zeal','crown','abdicate','rebuilt','fall'].includes(f.type))setTimeout(()=>talkNow(f.type),900);
+    if(f.type==='succ'){setTimeout(()=>talkNow('newruler'),1400);sBell();splash(f)}
     if(f.type==='golden'){sGold();toast('国が黄金期に入った。しばらく、何もかもが増える。')}
     else if(f.type==='zeal'){sZeal();toast('民の熱意が高まった。励ましが、よく効く。')}
     else if(f.type==='fall'){sFall();toast(f.to==='populism'?'民主制が揺らぎ、衆愚政治に陥った。':f.k==='army'?'軍が政権を掌握した。文民統制は崩れた。':'民主制が崩れ、独裁体制になった。')}
@@ -1350,6 +1674,18 @@ function hud(){
     else if(f.type==='info'){sBell();toast(f.msg)}
     else if(f.type==='rebuilt'){sGold();toast('制度が再建され、民主制が戻った。')}
   }
+}
+let splashT=0;
+function splash(f){
+  const el=$('#splash');if(!el)return;
+  el.textContent='';
+  const a=document.createElement('div');a.className='cr';a.textContent='👑';
+  const b=document.createElement('div');b.className='gn';b.textContent='第'+f.gen+'代';
+  const c=document.createElement('div');c.className='sb';c.textContent=f.msg||'';
+  el.append(a,b,c);
+  if(f.minor){const d=document.createElement('div');d.className='sb';d.textContent='まだ幼い。摂政が必要になる。';el.append(d)}
+  el.hidden=false;el.style.animation='none';void el.offsetWidth;el.style.animation='';
+  clearTimeout(splashT);splashT=setTimeout(()=>{el.hidden=true},4300);
 }
 function fallenPanel(){
   const box=$('#fallen');
@@ -1418,7 +1754,11 @@ $('#reset').addEventListener('click',e=>{
   if(!resetArm){resetArm=true;e.currentTarget.textContent='もう一度押すと消えます';setTimeout(()=>{resetArm=false;$('#reset').textContent='最初からやり直す'},3000);return}
   resetArm=false;$('#reset').textContent='最初からやり直す';S=null;try{localStorage.removeItem(KEY)}catch(err){}$('#cfg').hidden=true;showStart();
 });
-document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{ac();S=newState(b.dataset.s);last=Date.now();enterGame();hud();save()}));
+const nmLoad=()=>{try{return JSON.parse(localStorage.getItem('kuni-names')||'{}')}catch(e){return {}}};
+{const n=nmLoad();if(n.god)$('#godName').value=n.god;if(n.country)$('#countryName').value=n.country}
+let mode=200;
+document.querySelectorAll('#modes [data-m]').forEach(b=>b.addEventListener('click',()=>{mode=+b.dataset.m;document.querySelectorAll('#modes [data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{ac();{const names={god:$('#godName').value.trim(),country:$('#countryName').value.trim()};try{localStorage.setItem('kuni-names',JSON.stringify(names))}catch(e){}S=newState(b.dataset.s,mode,names)}last=Date.now();enterGame();hud();save()}));
 
 /* ================= 結末 ================= */
 function effectText(e){
@@ -1427,25 +1767,143 @@ function effectText(e){
   return parts.join(' ')||'目に見える影響なし';
 }
 let endSound=false;
+const DK=['ineq','dist','fisc','army'],DN=['格差','不信','財政','軍の不満'],DCOL=['#ff9a5c','#b9a4ff','#ffd75e','#ff6a6a'];
+const MK={succ:['◆','代替わり','#ffd75e'],crown:['★','帝国を名乗る','#ffe9a0'],abd:['○','権力の返上','#ffffff'],fall:['✕','民主制の崩壊','#ff6a6a'],reb:['●','制度の再建','#86d9ab']};
+function marksOf(){
+  const out=[];
+  for(const e of S.log){const l=e.label||'';let k=null;
+    if(e.marker==='fall')k='fall';else if(e.marker==='rebuild')k='reb';
+    else if(/即位した（/.test(l))k='succ';else if(/帝国を名乗/.test(l))k='crown';else if(/権力を返上/.test(l))k='abd';
+    if(k)out.push({t:e.t,k});
+  }
+  return out;
+}
+function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function wrapText(g,txt,maxW){
+  const out=[];let line='';
+  for(const ch of String(txt)){
+    if(ch==='\n'){out.push(line);line='';continue}
+    if(line&&g.measureText(line+ch).width>maxW&&!/[、。，．」』）!！?？]/.test(ch)){out.push(line);line=ch}else line+=ch;
+  }
+  if(line)out.push(line);return out;
+}
+/* 歪みの推移グラフ。sc=1 のとき幅460想定 */
+function drawChart(g,x,y,w,h,sc,FF){
+  const tr=S.trend||[];if(tr.length<2)return false;
+  const T=Math.max(1,tr[tr.length-1][0]);
+  const pt=y+24*sc,pb=y+h-24*sc,px=x+8*sc,pw=w-16*sc;
+  const X=t=>px+(t/T)*pw,Yv=v=>pb-(v/100)*(pb-pt);
+  g.save();
+  g.fillStyle='rgba(8,12,34,.62)';rrect(g,x,y,w,h,10*sc);g.fill();
+  g.textBaseline='alphabetic';
+  if(S.mode===500){
+    const b=[0,S.winT*.34,S.winT*.68,S.winT],nm=['古代','中世','近代'];
+    for(let i=0;i<3;i++){const a=X(Math.min(b[i],T)),c=X(Math.min(b[i+1],T));if(c-a<2)continue;
+      if(i===1){g.fillStyle='rgba(255,255,255,.06)';g.fillRect(a,pt,c-a,pb-pt)}
+      g.fillStyle='rgba(200,208,240,.75)';g.font=`${11*sc}px ${FF}`;g.textAlign='left';g.fillText(nm[i],a+3*sc,pt-8*sc)}
+  }
+  g.setLineDash([4*sc,4*sc]);g.strokeStyle='rgba(255,106,106,.55)';g.lineWidth=1*sc;g.beginPath();g.moveTo(px,Yv(60));g.lineTo(px+pw,Yv(60));g.stroke();g.setLineDash([]);
+  g.fillStyle='rgba(255,140,140,.8)';g.font=`${10*sc}px ${FF}`;g.textAlign='right';g.fillText('崩壊が始まる線',px+pw-2*sc,Yv(60)-3*sc);
+  DK.forEach((k,i)=>{
+    g.strokeStyle=DCOL[i];g.lineWidth=2*sc;g.lineJoin='round';g.beginPath();
+    tr.forEach((r,j)=>{const xx=X(r[0]),yy=Yv(r[i+1]);j?g.lineTo(xx,yy):g.moveTo(xx,yy)});g.stroke();
+  });
+  const ms=marksOf(),used={};
+  for(const m of ms){if(m.t>T)continue;used[m.k]=1;const xx=X(m.t),d=MK[m.k];
+    g.strokeStyle=d[2];g.globalAlpha=.28;g.lineWidth=1*sc;g.beginPath();g.moveTo(xx,pt);g.lineTo(xx,pb);g.stroke();g.globalAlpha=1;
+    g.fillStyle=d[2];g.font=`bold ${13*sc}px ${FF}`;g.textAlign='center';g.fillText(d[0],xx,y+16*sc)}
+  // 凡例
+  let lx=x+10*sc,ly=y+h-9*sc;g.textAlign='left';g.font=`${11*sc}px ${FF}`;
+  DK.forEach((k,i)=>{g.fillStyle=DCOL[i];g.fillRect(lx,ly-7*sc,12*sc,3*sc);lx+=15*sc;g.fillStyle='#d6daf2';g.fillText(DN[i],lx,ly);lx+=g.measureText(DN[i]).width+10*sc});
+  for(const k in used){const d=MK[k];g.fillStyle=d[2];const lab=d[0]+d[1];if(lx+g.measureText(lab).width>x+w-6*sc){break}g.fillText(lab,lx,ly);lx+=g.measureText(lab).width+8*sc}
+  g.restore();return true;
+}
+function snapCanvas(){
+  try{if(!cv.width||!cv.height)return null;const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0);return c}catch(e){return null}
+}
+function shareImage(E,snap){
+  const FF=getComputedStyle(document.body).fontFamily,c=document.createElement('canvas');c.width=1200;c.height=675;const g=c.getContext('2d');
+  const bg=g.createLinearGradient(0,0,1200,675);bg.addColorStop(0,E.win?'#2b2410':'#1d1226');bg.addColorStop(1,'#070a1c');g.fillStyle=bg;g.fillRect(0,0,1200,675);
+  g.strokeStyle=E.win?'rgba(230,189,92,.55)':'rgba(160,150,200,.35)';g.lineWidth=2;rrect(g,10,10,1180,655,18);g.stroke();
+  let rx=40;
+  if(snap){
+    const w=470,h=Math.min(560,Math.round(w*snap.height/snap.width));
+    g.save();rrect(g,40,40,w,h,16);g.clip();g.drawImage(snap,40,40,w,h);g.restore();
+    g.strokeStyle='rgba(255,255,255,.25)';g.lineWidth=2;rrect(g,40,40,w,h,16);g.stroke();
+    let yy=40+h+34;g.textAlign='left';g.fillStyle='#d6daf2';g.font=`22px ${FF}`;
+    const nm=[];if(S.names&&S.names.country)nm.push('国：'+S.names.country);if(S.names&&S.names.god)nm.push('神：'+S.names.god);
+    if(S.mode===500)nm.push('500年モード');
+    if(nm.length){g.fillText(nm.join('　'),44,yy);yy+=0}
+    rx=40+w+40;
+  }
+  const rw=1160-rx;let y=70;g.textAlign='left';
+  g.fillStyle='#a4aad2';g.font=`24px ${FF}`;g.fillText(E.win?'繁栄':'終幕',rx,y);y+=18;
+  let fs=48,lines;
+  for(;fs>=28;fs-=4){g.font=`800 ${fs}px ${FF}`;lines=wrapText(g,E.name,rw);if(lines.length<=3)break}
+  g.fillStyle=E.win?'#ffd75e':'#f4c8a0';g.font=`800 ${fs}px ${FF}`;
+  for(const l of lines){y+=fs*1.2;g.fillText(l,rx,y)}
+  y+=44;g.fillStyle='#fff';g.font=`600 32px ${FF}`;g.fillText(`${E.y}年${E.m}か月`,rx,y);
+  y+=14;g.font=`22px ${FF}`;g.fillStyle='#d6daf2';
+  const bl=wrapText(g,`分岐点は、${E.branch}ことだった。`,rw).slice(0,2);
+  for(const l of bl){y+=30;g.fillText(l,rx,y)}
+  y+=22;
+  const ch=Math.max(150,Math.min(260,590-y));
+  const ok=drawChart(g,rx,y,rw,ch,rw/460,FF);
+  const tags=(E.tweet.match(/#\S+/g)||[]).join(' ');
+  g.textAlign='left';g.fillStyle='#e6bd5c';g.font=`22px ${FF}`;g.fillText(tags,rx,632);
+  g.textAlign='right';g.fillStyle='#8f96c4';g.font=`20px ${FF}`;g.fillText('国づくり放置記 ／ 星屑の旅路',1160,632);
+  return c;
+}
 function showEnd(){
-  const E=S.ended;
-  $('#game').hidden=true;$('#sheet').hidden=true;$('#toast').hidden=true;$('#cfg').hidden=true;$('#end').hidden=false;document.body.classList.add('scroll');
+  const E=S.ended,snap=snapCanvas();
+  $('#game').hidden=true;$('#sheet').hidden=true;$('#toast').hidden=true;$('#cfg').hidden=true;$('#splash').hidden=true;$('#end').hidden=false;document.body.classList.add('scroll');
   if(!endSound){endSound=true;E.win?sGold():sFall()}
   const rows=S.log.map(e=>{const {y,m}=timeOf(e.t);if(e.marker)return `<tr class="mk ${e.marker==='rebuild'?'ok':e.marker==='dyn'?'dyn':''}"><td class="num">${y}年${m}か月</td><td colspan="2">${esc(e.label)}</td></tr>`;return `<tr><td class="num">${y}年${m}か月</td><td>${esc(e.label)}${e.auto?'（時間切れ）':''}</td><td>${effectText(e)}</td></tr>`}).join('');
   const url='https://twitter.com/intent/tweet?text='+encodeURIComponent(E.tweet);
+  const hasTr=(S.trend||[]).length>=2;
   $('#end').innerHTML=`
     <div class="kind">${E.win?'繁栄':'終幕'}</div>
     <h2>${esc(E.name)}</h2>
     <div class="time num">${E.y}年${E.m}か月</div>
     <p class="why">分岐点は、${esc(E.branch)}ことだった。</p>
+    <h3>投稿用の画像</h3>
+    <img id="shimg" alt="結果の画像">
+    <div class="acts"><button id="cpimg">画像をコピー</button><button id="svimg">画像を保存</button><button id="shbtn" hidden>画像つきで共有</button></div>
+    <div class="hint">PCは「画像をコピー」のあと、Xの投稿欄に貼り付けます。スマホは「画像つきで共有」か「画像を保存」から添付してください。</div>
     <textarea id="tw" readonly aria-label="投稿文">${esc(E.tweet)}</textarea>
     <div class="acts">
       <a class="primary" href="${url}" target="_blank" rel="noopener">Xに投稿する</a>
       <button id="cp">文面をコピー</button>
       <button id="again">もう一度</button>
     </div>
+    ${hasTr?'<h3>この国の歩み</h3><canvas id="tl"></canvas>':''}
     <h3>選択の履歴</h3>
     <div style="overflow-x:auto"><table class="hist"><thead><tr><th>時期</th><th>選択</th><th>隠れていた影響</th></tr></thead><tbody>${rows||'<tr><td colspan="3">一度も決断しなかった。</td></tr>'}</tbody></table></div>`;
+  // 年表
+  if(hasTr){
+    const t=$('#tl'),cw=Math.min(560,t.parentElement.clientWidth-36)||340,ch=Math.round(cw*.52),d=Math.min(2,devicePixelRatio||1);
+    t.style.height=ch+'px';t.width=cw*d;t.height=ch*d;const g=t.getContext('2d');g.scale(d,d);
+    drawChart(g,0,0,cw,ch,cw/460,getComputedStyle(document.body).fontFamily);
+  }
+  // 画像
+  let blobP=null;
+  try{
+    const c=shareImage(E,snap);
+    $('#shimg').src=c.toDataURL('image/png');
+    blobP=new Promise(r=>c.toBlob(r,'image/png'));
+    blobP.then(b=>{try{const f=new File([b],'kuni-result.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))$('#shbtn').hidden=false}catch(e){}});
+  }catch(err){$('#shimg').hidden=true;$('#cpimg').hidden=true;$('#svimg').hidden=true}
+  $('#cpimg').addEventListener('click',async()=>{
+    const b=$('#cpimg');
+    try{await navigator.clipboard.write([new ClipboardItem({'image/png':blobP})]);b.textContent='コピーした'}
+    catch(e){b.textContent='コピーできない環境です。画像を保存してください'}
+  });
+  $('#svimg').addEventListener('click',async()=>{
+    try{const b=await blobP,u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='kuni-result.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('#svimg').textContent='保存した'}catch(e){$('#svimg').textContent='画像を長押しで保存してください'}
+  });
+  $('#shbtn').addEventListener('click',async()=>{
+    try{const b=await blobP;await navigator.share({files:[new File([b],'kuni-result.png',{type:'image/png'})],text:E.tweet})}catch(e){}
+  });
   $('#cp').addEventListener('click',()=>{
     const ta=$('#tw'),done=()=>{$('#cp').textContent='コピーした'};
     try{navigator.clipboard.writeText(E.tweet).then(done,()=>{ta.select();document.execCommand('copy');done()})}catch(err){ta.select();try{document.execCommand('copy');done()}catch(e2){}}
@@ -1622,6 +2080,33 @@ function drawHouse(t){
     if(c.rights&&c.side){cx.fillStyle='#ffd75e';cx.font='700 11px sans-serif';cx.textAlign='center';cx.fillText('★',hx,hy-18)}
   });
 }
+const HZ=(()=>{const r=rng(11);return Array.from({length:12},()=>({h:16+r()*34,w:9+r()*9}))})();
+function horizon(ep,t,era){
+  const X=W/2,Y=H*.57,rx=W*.46,ry=Math.min(H*.36,rx*.8);
+  const c0=era==='boom'?'#8b9cc4':era==='slump'?'#3f455c':'#2c377e',c1=era==='boom'?'#6a7ca8':era==='slump'?'#2e3348':'#181f58';
+  const ey=x=>Y-ry*Math.sqrt(Math.max(0,1-((x-X)/rx)**2))+8;
+  cx.fillStyle=c0;cx.beginPath();cx.moveTo(X-rx,Y);
+  for(let i=0;i<=24;i++){const x=X-rx+i*(2*rx/24);cx.lineTo(x,ey(x)-ry*.1-8*Math.sin(i*1.3)-5*Math.sin(i*.5+1))}
+  cx.lineTo(X+rx,Y);cx.fill();
+  if(ep===0){
+    [[-.62,1],[.5,.8],[.14,.6]].forEach(([u,k],i)=>{const x=X+u*rx,b=ey(x)+2;
+      cx.fillStyle=c1;cx.beginPath();cx.moveTo(x-9*k,b);cx.lineTo(x,b-15*k);cx.lineTo(x+9*k,b);cx.fill();
+      cx.globalAlpha=.7+.3*Math.sin(t*6+i);cx.fillStyle='#ffcf70';cx.beginPath();cx.arc(x+14*k,b-2,2.2,0,7);cx.fill();cx.globalAlpha=1});
+  }else if(ep===1){
+    {const x=X-.58*rx,b=ey(x)+3;cx.fillStyle=c1;cx.fillRect(x-14,b-22,28,22);cx.fillRect(x-19,b-32,9,32);cx.fillRect(x+10,b-32,9,32);
+      for(const bx of [x-19,x+10])for(let k=0;k<3;k++)cx.fillRect(bx+k*3.4,b-36,2.4,4);
+      cx.strokeStyle=c1;cx.lineWidth=1;cx.beginPath();cx.moveTo(x-14.5,b-32);cx.lineTo(x-14.5,b-44);cx.stroke();
+      cx.fillStyle=era==='boom'?'#d86a5a':'#c24a4a';cx.beginPath();cx.moveTo(x-14.5,b-44);cx.lineTo(x-5,b-41+Math.sin(t*4)*1.4);cx.lineTo(x-14.5,b-38);cx.fill();
+      cx.fillStyle=era==='boom'?'#4a5a86':'#05081a';cx.fillRect(x-3,b-10,6,10)}
+    {const x=X+.56*rx,b=ey(x)+3;cx.fillStyle=c1;cx.beginPath();cx.moveTo(x-7,b);cx.lineTo(x-4,b-26);cx.lineTo(x+4,b-26);cx.lineTo(x+7,b);cx.fill();
+      cx.strokeStyle=c1;cx.lineWidth=2;for(let k=0;k<4;k++){const a=t*.9+k*Math.PI/2;cx.beginPath();cx.moveTo(x,b-26);cx.lineTo(x+Math.cos(a)*17,b-26+Math.sin(a)*17);cx.stroke()}}
+  }else{
+    HZ.forEach((o,i)=>{const x=X+(-.86+i*(1.72/11))*rx,b=ey(x)+3;cx.fillStyle=c1;cx.fillRect(x-o.w/2,b-o.h,o.w,o.h);
+      if(era!=='boom'){cx.fillStyle='#ffe9a0';for(let r=0;r<Math.floor(o.h/8);r++)for(let c=0;c<2;c++){if((i*7+r*3+c)%3&&Math.sin(t*.6+i*2+r)>-.7)cx.fillRect(x-o.w/2+2+c*(o.w/2-1),b-o.h+4+r*8,2,3)}}});
+    for(const u of [-.66,.72]){const x=X+u*rx,b=ey(x)+3;cx.fillStyle=c1;cx.fillRect(x-3,b-30,6,30);
+      for(let j=0;j<4;j++){const k=((t*.25+j/4)%1);cx.fillStyle='rgba(150,150,170,'+(.5*(1-k))+')';cx.beginPath();cx.arc(x+Math.sin(j+t*.5)*4+k*12,b-32-k*40,4+k*8,0,7);cx.fill()}}
+  }
+}
 function draw(ts){
   requestAnimationFrame(draw);
   fr++;if(fr%2)return;
@@ -1635,10 +2120,11 @@ function draw(ts){
   else if(era==='slump'){sky.addColorStop(0,'#232738');sky.addColorStop(1,'#3b4156')}
   else{sky.addColorStop(0,'#080b1e');sky.addColorStop(1,'#1c2352')}
   cx.fillStyle=sky;cx.fillRect(0,0,W,H);
-  if(era==='normal')for(const s of stars){cx.globalAlpha=.35+.35*Math.sin(t*1.4+s[2]);cx.fillStyle='#fff';cx.beginPath();cx.arc(s[0]*W,s[1]*H,s[3]*.8,0,7);cx.fill()}
+  if(era==='normal')for(const s of stars){cx.globalAlpha=(.35+.35*Math.sin(t*1.4+s[2]))*(S.mode===500&&S.epoch===2?.45:1);cx.fillStyle='#fff';cx.beginPath();cx.arc(s[0]*W,s[1]*H,s[3]*.8,0,7);cx.fill()}
   cx.globalAlpha=1;
   if(era==='boom'){const g=cx.createRadialGradient(W*.55,H*.14,4,W*.55,H*.14,70);g.addColorStop(0,'rgba(255,245,200,1)');g.addColorStop(.3,'rgba(255,226,140,.8)');g.addColorStop(1,'rgba(255,226,140,0)');cx.fillStyle=g;cx.fillRect(W*.55-80,H*.14-80,160,160);cx.fillStyle='#fff6d0';cx.beginPath();cx.arc(W*.55,H*.14,20,0,7);cx.fill()}
   else if(era==='normal'){cx.fillStyle='#f1eed8';cx.beginPath();cx.arc(W*.55,H*.15,15,0,7);cx.fill();cx.fillStyle='#1c2352';cx.beginPath();cx.arc(W*.55+7,H*.15-3,13,0,7);cx.fill()}
+  if(S.mode===500)horizon(S.epoch||0,t,era);
   // 雲（不信）
   const nc=Math.min(9,Math.round(D.dist/10)+(era==='slump'?2:0)),dark=clamp01(D.dist/75);
   for(let i=0;i<nc;i++){const c=clouds[i],x=((c.x+t*c.v)%1.3-.15)*W;cloud(x,c.y*H+14,c.s*(.8+W/700),dark)}
