@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>国づくり放置記 絵版</title>
+<title>国づくり放置記</title>
 <meta name="claude:search" content="神様の視点で島の国を育てる放置系クリッカーゲームの絵中心版。島に建物が建ち、空や雲や焚き火や宝箱で国の状態が分かる。民を励ますクリックで熱気が上がり、ときどき来る決断を放置すると国が傾く。結末の分岐点をツイートできる。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1041,7 +1041,7 @@ function finish(S,name,tag,cause,win,br){
   const {y,m}=timeOf(S.t);
   const branch=br||branchOf(S,cause,win);
   const hh=lineage(S),pre=(hh.length>1&&!(win&&S.gov==='monarchy'))?hh.map(h=>HN[h]).join('→')+'と移り変わり、':'';
-  const tweet=`${y}年${m}か月プレイして${pre}${name}でした。\n${branch}のが分岐点でした。\n#${tag}${TAG2[tag]?' #'+TAG2[tag]:''}\n\n【SW2.5 星屑の旅路】https://arcanachronicle.wixsite.com/managarmr`;
+  const tweet=`${y}年${m}か月プレイして${pre}${name}でした。\n${branch}のが分岐点でした。\n#${tag}${TAG2[tag]?' #'+TAG2[tag]:''}\n\n【SW2.5 星屑の旅路】国づくり放置ゲームhttps://arcanachronicle.wixsite.com/managarmr`;
   S.ended={name:pre+name,tag,cause,win,branch,y,m,tweet};
   S.ev=null;S.review=null;
 }
